@@ -1,6 +1,6 @@
 JNS app v3 supports login via JOIN with pr _feat/join-integration_
 
-To capture Join profile id when the user register a name, we modified the ens's populateTransaction function
+To capture the Join profile ID when the user registers a name, we modified the ENS's populateTransaction function.
 
 ` return ens.registerNameWithId.populateTransaction(data.name, {`
       `signer,`
