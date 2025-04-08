@@ -2,12 +2,6 @@
 
 JNS api for resolving names and addresses
 
-## Installation
-
-```bash
-yarn install
-```
-
 ### Endpoints
 
 - `/get-address/:name` (GET): Converts a name into an address (forward resolution).
