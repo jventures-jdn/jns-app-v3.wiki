@@ -1,37 +1,45 @@
-# JNS Metadata Service
-
 handleTakendownAvatar(rawName?: string, tokenId?: string): Promise<void>
-This function manages avatar objects stored in Cloudflare R2 (S3-compatible) by moving them between different buckets based on whether a given tokenId is listed in a takedown list.
+Handles moving JNS (JFIN Name Service) avatar objects between Cloudflare R2 buckets based on a takedown list.
 
 🔧 Purpose
-Used to enforce takedown actions for JNS (JFIN Name Service) avatars by relocating the avatar file between active and takedown buckets.
+Enforces takedown policy for JNS avatars.
 
-📦 How it Works
-Check if the name is taken down using the isNameTakenDown function.
+Moves avatar objects between active and takedown buckets depending on status.
 
-Determine the source and destination buckets depending on the takedown status and the network environment (testnet or mainnet).
+📦 How It Works
+✅ Checks if the given tokenId is on the takedown list using isNameTakenDown.
 
-Attempt to retrieve the avatar from the source bucket to ensure it exists.
+📦 Selects source and destination buckets based on:
 
-Copy the avatar to the destination bucket.
+Takedown status.
 
-Delete the avatar from the original location.
+Current environment (testnet or mainnet).
+
+🔍 Retrieves the avatar object from the source bucket.
+
+📤 Copies the avatar to the destination bucket.
+
+🗑 Deletes the original avatar from the source bucket.
 
 🧪 Environment Variables
-IS_TESTNET: Used to toggle between testnet and mainnet buckets.
+IS_TESTNET: Determines if the code is running in testnet mode.
 
 Bucket names used:
 
-jns, jns-testnet: For active avatars.
+Active avatars: jns, jns-testnet
 
-jns-takedown, jns-takedown-testnet: For taken down avatars.
+Taken down avatars: jns-takedown, jns-takedown-testnet
 
 📥 Parameters
-rawName: The raw name of the avatar file.
+rawName (optional): Raw name of the avatar file.
 
-tokenId: The token ID associated with the avatar.
+tokenId (optional): Token ID associated with the avatar.
 
 🌐 Dependencies
-AWS SDK v3 (@aws-sdk/client-s3)
+@aws-sdk/client-s3: AWS SDK v3 for interacting with S3-compatible services.
 
-Cloudflare R2 configured as an S3-compatible endpoint.
+Cloudflare R2 configured via:
+
+S3_ACCESS_KEY
+S3_SECRET_ACCESS_KEY
+S3_ENDPOINT
