@@ -1,3 +1,3 @@
-The price of JNS can be retrieved either through the jns-bridge endpoint or by directly interacting with the admin contracts. Additionally, the price for registering a JNS name can be updated by calling the changeRentPrice method, which accepts an array of prices corresponding to different name lengths or durations.
+The price of JNS can be retrieved either through the jns-bridge endpoint or by directly interacting with the admin contracts. Additionally, the price for registering a JNS name can be updated by calling the changeRentPrice method, which accepts an array of prices corresponding to different name lengths.
 
 JNS Admin Contract (testnet): 0xe3931c3d7f0bec38da27f47dff076ba4b534c182 
